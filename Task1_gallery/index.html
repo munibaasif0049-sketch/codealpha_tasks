@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Visual Gallery</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="g-navbar">
+    <div class="brand">✦ Gallery</div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+  </nav>
+
+  <div class="g-hero">
+    <h1>✦ My Visual Gallery ✦</h1>
+    <p>hover karo · click karo · explore karo</p>
+
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterGallery('all', this)">🌸 All</button>
+      <button class="filter-btn" onclick="filterGallery('nature', this)">🌿 Nature</button>
+      <button class="filter-btn" onclick="filterGallery('aesthetic', this)">✨ Aesthetic</button>
+      <button class="filter-btn" onclick="filterGallery('travel', this)">✈️ Travel</button>
+      <button class="filter-btn" onclick="filterGallery('coding', this)">💻 Coding</button>
+    </div>
+
+    <div class="search-wrap">
+      <input class="search-box" type="text" placeholder="🔍 Search images..." oninput="searchGallery(this.value)" />
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-num" id="visible-count">14</div>
+      <div class="stat-lbl">showing</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="liked-count">0</div>
+      <div class="stat-lbl">liked</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-lbl">categories</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="view-btns">
+      <button class="view-btn active" id="grid-btn" onclick="setView('grid')">
+        <i class="ti ti-layout-grid"></i> Grid
+      </button>
+      <button class="view-btn" id="list-btn" onclick="setView('list')">
+        <i class="ti ti-list"></i> List
+      </button>
+    </div>
+    <span class="result-text" id="result-text">Showing 14 images</span>
+  </div>
+
+  <div class="gallery-grid" id="gallery-grid">
+
+    <div class="img-card" data-cat="nature" data-name="Sakura Bloom" onclick="openLightbox(0)">
+       <img src="images/naturepic.jpg" alt="Sakura Bloom" />
+      <div class="card-overlay">
+        <i class="ti ti-zoom-in overlay-zoom"></i>
+        <span class="overlay-name">Sakura Bloom</span>
+        <span class="overlay-cat">Nature</span>
+      </div>
+      <button class="like-btn" onclick="toggleLike(event, this)" aria-label="Like"><i class="ti ti-heart"></i></button>
+      <span class="list-label">Sakura Bloom — Nature</span>
+    </div>
+
+    <div class="img-card" data-cat="nature" data-name="Lavender Field" onclick="openLightbox(1)">
+       <img src="images/lavender-field.jpg" alt="Lavender Field" />
+      <div class="card-overlay">
+        <i class="ti ti-zoom-in overlay-zoom"></i>
+        <span class="overlay-name">Lavender Field</span>
+        <span class="overlay-cat">Nature</span>
+      </div>
+      <button class="like-btn" onclick="toggleLike(event, this)" aria-label="Like"><i class="ti ti-heart"></i></button>
+      <span class="list-label">Lavender Field — Nature</span>
+    </div>
+
+    <div class="img-card" data-cat="nature" data-name="Green Forest" onclick="openLightbox(2)">
+       <img src="images/green-forest.jpg" alt="Green Forest" />
+      <div class="card-overlay">
+        <i class="ti ti-zoom-in overlay-zoom"></i>
+        <span class="overlay-name">Green Forest</span>
+        <span class="overlay-cat">Nature</span>
+      </div>
+      <button class="like-btn" onclick="toggleLike(event, this)" aria-label="Like"><i class="ti ti-heart"></i></button>
+      <span class="list-label">Green Forest — Nature</span>
+    </div>
+
+    <div class="img-card" data-cat="nature" data-name="Deep River" onclick="openLightbox(3)">
+       <img src="images/deep-river.jpg" alt="Deep River" />
+      <div class="card-overlay">
+        <i class="ti ti-zoom-in overlay-zoom"></i>
+        <span class="overlay-name">Deep River</span>
+        <span class="overlay-cat">Nature</span>
+      </div>
+      <button class="like-btn" onclick="toggleLike(event, this)" aria-label="Like"><i class="ti ti-heart"></i></button>
+      <span class="list-label">Deep River — Nature</span>
+    </div>
+
+    <div class="img-card" data-cat="aesthetic" data-name="Rose Garden" onclick="openLightbox(4)">
+       <img src="images/rose-garden.jpg" alt="Rose Garden" />
+      <div class="card-overlay">
+        <i class="ti ti-zoom-in overlay-zoom"></i>
+        <span class="overlay-name">Rose Garden</span>
+        <span class="overlay-cat">Aesthetic</span>
+      </div>
+      <button class="like-btn" onclick="toggleLike(event, this)" aria-label="Like"><i class="ti ti-heart"></i></button>
+      <span class="list-label">Rose Garden — Aesthetic</span>
+    </div>
+
+    <div class="img-card" data-cat="aesthetic" data-name="Dreamy Sky" onclick="openLightbox(5)">
+       <img src="images/dreamy-sky.jpg" alt="Dreamy Sky" />
+      <div class="card-overlay">
+        <i class="ti ti-zoom-in overlay-zoom"></i>
+        <span class="overlay-name">Dreamy Sky</span>
+        <span class="overlay-cat">Aesthetic</span>
+      </div>
+      <button class="like-btn" onclick="toggleLike(event, this)" aria-label="Like"><i class="ti ti-heart"></i></button>
+      <span class="list-label">Dreamy Sky — Aesthetic</span>
+    </div>
+
+    <div class="img-card" data-cat="aesthetic" data-name="Moon & Stars" onclick="openLightbox(6)">
+       <img src="images/moon-star.jpg" alt="Moon & Stars" />
+      <div class="card-overlay">
+        <i class="ti ti-zoom-in overlay-zoom"></i>
+        <span class="overlay-name">Moon &amp; Stars</span>
+        <span class="overlay-cat">Aesthetic</span>
+      </div>
+      <button class="like-btn" onclick="toggleLike(event, this)" aria-label="Like"><i class="ti ti-heart"></i></button>
+      <span class="list-label">Moon &amp; Stars — Aesthetic</span>
+    </div>
+
+    <div class="img-card" data-cat="aesthetic" data-name="Vintage Journal" onclick="openLightbox(7)">
+       <img src="images/vintage-journal.jpg" alt="Vintage Journal" />
+      <div class="card-overlay">
+        <i class="ti ti-zoom-in overlay-zoom"></i>
+        <span class="overlay-name">Vintage Journal</span>
+        <span class="overlay-cat">Aesthetic</span>
+      </div>
+      <button class="like-btn" onclick="toggleLike(event, this)" aria-label="Like"><i class="ti ti-heart"></i></button>
+      <span class="list-label">Vintage Journal — Aesthetic</span>
+    </div>
+
+    <div class="img-card" data-cat="travel" data-name="Paris Vibes" onclick="openLightbox(8)">
+       <img src="images/paris.jpg" alt="Paris Vibes" />
+      <div class="card-overlay">
+        <i class="ti ti-zoom-in overlay-zoom"></i>
+        <span class="overlay-name">Paris Vibes</span>
+        <span class="overlay-cat">Travel</span>
+      </div>
+      <button class="like-btn" onclick="toggleLike(event, this)" aria-label="Like"><i class="ti ti-heart"></i></button>
+      <span class="list-label">Paris Vibes — Travel</span>
+    </div>
+
+    <div class="img-card" data-cat="travel" data-name="Mountain Heights" onclick="openLightbox(9)">
+       <img src="images/mountain.jpg" alt="Mountain Heights" />
+      <div class="card-overlay">
+        <i class="ti ti-zoom-in overlay-zoom"></i>
+        <span class="overlay-name">Mountain Heights</span>
+        <span class="overlay-cat">Travel</span>
+      </div>
+      <button class="like-btn" onclick="toggleLike(event, this)" aria-label="Like"><i class="ti ti-heart"></i></button>
+      <span class="list-label">Mountain Heights — Travel</span>
+    </div>
+
+    <div class="img-card" data-cat="travel" data-name="Sunset Beach" onclick="openLightbox(10)">
+       <img src="images/sunset-beach.jpg" alt="Sunset Beach" />
+      <div class="card-overlay">
+        <i class="ti ti-zoom-in overlay-zoom"></i>
+        <span class="overlay-name">Sunset Beach</span>
+        <span class="overlay-cat">Travel</span>
+      </div>
+      <button class="like-btn" onclick="toggleLike(event, this)" aria-label="Like"><i class="ti ti-heart"></i></button>
+      <span class="list-label">Sunset Beach — Travel</span>
+    </div>
+
+    <div class="img-card" data-cat="travel" data-name="Tokyo Streets" onclick="openLightbox(11)">
+       <img src="images/tokyo-street.jpg" alt="Tokyo Streets" />
+      <div class="card-overlay">
+        <i class="ti ti-zoom-in overlay-zoom"></i>
+        <span class="overlay-name">Tokyo Streets</span>
+        <span class="overlay-cat">Travel</span>
+      </div>
+      <button class="like-btn" onclick="toggleLike(event, this)" aria-label="Like"><i class="ti ti-heart"></i></button>
+      <span class="list-label">Tokyo Streets — Travel</span>
+    </div>
+
+    <div class="img-card" data-cat="coding" data-name="Setup Desk" onclick="openLightbox(12)">
+       <img src="images/setup-desk.jpg" alt="Setup Desk" />
+      <div class="card-overlay">
+        <i class="ti ti-zoom-in overlay-zoom"></i>
+        <span class="overlay-name">Setup Desk</span>
+        <span class="overlay-cat">Coding</span>
+      </div>
+      <button class="like-btn" onclick="toggleLike(event, this)" aria-label="Like"><i class="ti ti-heart"></i></button>
+      <span class="list-label">Setup Desk — Coding</span>
+    </div>
+
+    <div class="img-card" data-cat="coding" data-name="Cyber Neon" onclick="openLightbox(13)">
+       <img src="images/cyber-neon.jpg" alt="Cyber Neon" />
+      <div class="card-overlay">
+        <i class="ti ti-zoom-in overlay-zoom"></i>
+        <span class="overlay-name">Cyber Neon</span>
+        <span class="overlay-cat">Coding</span>
+      </div>
+      <button class="like-btn" onclick="toggleLike(event, this)" aria-label="Like"><i class="ti ti-heart"></i></button>
+      <span class="list-label">Cyber Neon — Coding</span>
+    </div>
+
+    <div class="img-card" data-cat="coding" data-name="Bug Hunting" onclick="openLightbox(14)">
+       <img src="images/bug-hunting.jpg" alt="Bug Hunting" />
+      <div class="card-overlay">
+        <i class="ti ti-zoom-in overlay-zoom"></i>
+        <span class="overlay-name">Bug Hunting</span>
+        <span class="overlay-cat">Coding</span>
+      </div>
+      <button class="like-btn" onclick="toggleLike(event, this)" aria-label="Like"><i class="ti ti-heart"></i></button>
+      <span class="list-label">Bug Hunting — Coding</span>
+    </div>
+
+    <div class="img-card" data-cat="coding" data-name="Coffee & Code" onclick="openLightbox(15)">
+       <img src="images/coffee-code.jpg" alt="Coffee & Code" />
+      <div class="card-overlay">
+        <i class="ti ti-zoom-in overlay-zoom"></i>
+        <span class="overlay-name">Coffee &amp; Code</span>
+        <span class="overlay-cat">Coding</span>
+      </div>
+      <button class="like-btn" onclick="toggleLike(event, this)" aria-label="Like"><i class="ti ti-heart"></i></button>
+      <span class="list-label">Coffee &amp; Code — Coding</span>
+    </div>
+
+    <div class="empty-msg" id="empty-msg">
+      <i class="ti ti-search"></i>
+      Koi image nahi mili! Filter ya search change karo.
+    </div>
+
+  </div>
+
+  <div class="lightbox-backdrop" id="lightbox">
+    <div class="lightbox-box">
+      <div class="lb-image-wrap" id="lb-image-wrap">
+        <img id="lb-img" src="" alt="Gallery Image" />
+      </div>
+      <div class="lb-info">
+        <div class="lb-name"    id="lb-name"></div>
+        <div class="lb-cat"     id="lb-cat"></div>
+        <div class="lb-counter" id="lb-counter"></div>
+      </div>
+      <div class="lb-controls">
+        <button class="lb-nav-btn"   onclick="changeLightbox(-1)">◀ Prev</button>
+        <button class="lb-close-btn" onclick="closeLightbox()">✖ Close</button>
+        <button class="lb-nav-btn"   onclick="changeLightbox(1)">Next ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="g-footer">
+    Made with 🌸 — My Visual Gallery &nbsp;|&nbsp; CodeAlpha Internship
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+
+    // ── IMAGE DATA ARRAY SYNCHRONIZED WITH THE 16 ACTIVE HTML CARDS ──
+    const images = [
+      // Nature (0-3)
+      { name: 'Sakura Bloom',   cat: 'nature',    src: 'images/naturepic.jpg' },
+      { name: 'Lavender Field', cat: 'nature',    src: 'images/lavender-field.jpg' },
+      { name: 'Green Forest',   cat: 'nature',    src: 'images/green-forest.jpg' },
+      { name: 'Deep River',     cat: 'nature',    src: 'images/deep-river.jpg' },
+  
+      // Aesthetic (4-7)
+      { name: 'Rose Garden',    cat: 'aesthetic', src: 'images/rose-garden.jpg' },
+      { name: 'Dreamy Sky',     cat: 'aesthetic', src: 'images/dreamy-sky.jpg' },
+      { name: 'Moon & Stars',   cat: 'aesthetic', src: 'images/moon-star.jpg' },
+      { name: 'Vintage Journal',cat: 'aesthetic', src: 'images/vintage-journal.jpg' },
+      
+      // Travel (8-11)
+      { name: 'Paris Vibes',    cat: 'travel',    src: 'images/paris.jpg' },
+      { name: 'Mountain Heights',cat: 'travel',   src: 'images/mountain.jpg' },
+      { name: 'Sunset Beach',   cat: 'travel',    src: 'images/sunset-beach.jpg' },
+      { name: 'Tokyo Streets',  cat: 'travel',    src: 'images/tokyo-street.jpg' },
+      
+      // Coding (12-15)
+      { name: 'Setup Desk',     cat: 'coding',    src: 'images/setup-desk.jpg' },
+      { name: 'Cyber Neon',     cat: 'coding',    src: 'images/cyber-neon.jpg' },
+      { name: 'Bug Hunting',    cat: 'coding',    src: 'images/bug-hunting.jpg' },
+      { name: 'Coffee & Code',  cat: 'coding',    src: 'images/coffee-code.jpg' }
+    ];
+
+    let currentIndex  = 0;
+    let currentFilter = 'all';
+    let currentSearch = '';
+
+    // ── Filter ──
+    function filterGallery(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    }
+
+    // ── Search ──
+    function searchGallery(val) {
+      currentSearch = val.toLowerCase();
+      applyFilters();
+    }
+
+    // ── Filters apply ──
+    function applyFilters() {
+      const cards = document.querySelectorAll('.img-card');
+      let count = 0;
+      cards.forEach(card => {
+        const catOk  = currentFilter === 'all' || card.dataset.cat === currentFilter;
+        const nameOk = card.dataset.name.toLowerCase().includes(currentSearch) ||
+                       card.dataset.cat.toLowerCase().includes(currentSearch);
+        if (catOk && nameOk) { card.classList.remove('hidden'); count++; }
+        else                  { card.classList.add('hidden'); }
+      });
+      document.getElementById('visible-count').textContent = count;
+      document.getElementById('result-text').textContent   = `Showing ${count} image${count !== 1 ? 's' : ''}`;
+      document.getElementById('empty-msg').style.display   = count === 0 ? 'block' : 'none';
+    }
+
+    // ── Visible indexes ──
+    function getVisibleIndexes() {
+      return images.map((img, i) => {
+        const catOk  = currentFilter === 'all' || img.cat === currentFilter;
+        const nameOk = img.name.toLowerCase().includes(currentSearch) ||
+                       img.cat.toLowerCase().includes(currentSearch);
+        return (catOk && nameOk) ? i : -1;
+      }).filter(i => i !== -1);
+    }
+
+    // ── Lightbox open ──
+    function openLightbox(index) {
+      currentIndex = index;
+      updateLightbox();
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // ── Lightbox close ──
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ── Prev / Next ──
+    function changeLightbox(dir) {
+      const visible = getVisibleIndexes();
+      if (!visible.length) return;
+      const pos = visible.indexOf(currentIndex);
+      currentIndex = visible[(pos + dir + visible.length) % visible.length];
+      updateLightbox();
+    }
+
+    // ── Lightbox update ──
+    function updateLightbox() {
+      const img     = images[currentIndex];
+      const visible = getVisibleIndexes();
+      const pos     = visible.indexOf(currentIndex) + 1;
+
+      // Updating real image source in lightbox
+      const lbImg = document.getElementById('lb-img');
+      lbImg.src = img.src;
+      lbImg.alt = img.name;
+
+      document.getElementById('lb-name').textContent    = img.name;
+      document.getElementById('lb-cat').textContent     = img.cat.charAt(0).toUpperCase() + img.cat.slice(1);
+      document.getElementById('lb-counter').textContent = pos + ' / ' + visible.length;
+    }
+
+    // ── Like toggle ──
+    function toggleLike(event, btn) {
+      event.stopPropagation();
+      btn.classList.toggle('liked');
+      document.getElementById('liked-count').textContent =
+        document.querySelectorAll('.like-btn.liked').length;
+    }
+
+    // ── Grid / List view ──
+    function setView(mode) {
+      const grid = document.getElementById('gallery-grid');
+      if (mode === 'list') {
+        grid.classList.add('list-view');
+        document.getElementById('list-btn').classList.add('active');
+        document.getElementById('grid-btn').classList.remove('active');
+      } else {
+        grid.classList.remove('list-view');
+        document.getElementById('grid-btn').classList.add('active');
+        document.getElementById('list-btn').classList.remove('active');
+      }
+    }
+
+    // ── Backdrop click = close ──
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+      if (e.target === this) closeLightbox();
+    });
+
+    // ── Keyboard shortcuts ──
+    document.addEventListener('keydown', function(e) {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'ArrowRight') changeLightbox(1);
+      if (e.key === 'ArrowLeft')  changeLightbox(-1);
+      if (e.key === 'Escape')     closeLightbox();
+    });
+
+  </script>
+</body>
+</html>
